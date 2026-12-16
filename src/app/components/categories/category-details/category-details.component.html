@@ -1,0 +1,42 @@
+<app-header></app-header>
+
+<main class="category-page">
+  <section class="category-hero">
+    <div class="container">
+      <a routerLink="/home" class="back-link">← العودة إلى الرئيسية</a>
+      <p class="page-kicker">تصفح القسم</p>
+      <h1 class="page-title">{{ category?.categoryName || 'تفاصيل القسم' }}</h1>
+      <p class="page-subtitle">استعرض الأقسام الفرعية التابعة لهذا القسم.</p>
+    </div>
+  </section>
+
+  <section class="category-content">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">الأقسام الفرعية</h2>
+      </div>
+
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل الأقسام الفرعية...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (subCategories.length === 0) {
+        <p class="status-box">لا توجد أقسام فرعية لهذا القسم حالياً.</p>
+      } @else {
+        <div class="subcategories-grid">
+          @for (subCategory of subCategories; track subCategory.categoryId) {
+            <article class="sub-category-card">
+              <div class="sub-category-icon">📂</div>
+              <h3 class="sub-category-title">{{ subCategory.categoryName }}</h3>
+              <p class="sub-category-text">
+                قسم فرعي ضمن {{ category?.categoryName || 'هذا القسم' }}
+              </p>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,43 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">تصفح المنتجات</p>
+      <h1 class="page-title">المنتجات</h1>
+      <p class="page-subtitle">استعرض المنتجات الحقيقية المتاحة على المنصة.</p>
+    </div>
+  </section>
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل المنتجات...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (products.length === 0) {
+        <p class="status-box">لا توجد منتجات حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (product of products; track product.businessItemId) {
+            <a class="item-card" [routerLink]="['/items', product.businessItemId]">
+              <img
+                class="card-image"
+                [src]="getProductImage(product)"
+                [alt]="product.itemName"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag">منتج</p>
+                <h3 class="card-title">{{ product.itemName }}</h3>
+                <p class="card-desc">{{ product.description || 'لا يوجد وصف متاح.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{ product.price }} ر.س</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

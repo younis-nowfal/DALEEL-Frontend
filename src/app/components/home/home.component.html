@@ -1,0 +1,239 @@
+<app-header></app-header>
+
+<main class="home-page">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="hero-badge">منصة دليل للأعمال والإعلانات</p>
+        <h1 class="hero-title">اكتشف المتاجر والخدمات والمنتجات في مكان واحد</h1>
+        <p class="hero-text">
+          دليل يساعدك على الوصول إلى الأعمال التجارية والإعلانات والفرص المناسبة بسهولة، سواء كنت
+          تبحث عن منتج أو خدمة أو تريد استكشاف متاجر جديدة.
+        </p>
+
+        <div class="hero-search">
+          <input
+            type="text"
+            class="hero-search-input"
+            placeholder="ماذا تبحث عنه اليوم؟"
+            aria-label="بحث في دليل"
+            [(ngModel)]="heroSearchText"
+            (keyup.enter)="onHeroSearch()"
+          />
+          <button type="button" class="hero-search-btn" (click)="onHeroSearch()">ابحث الآن</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <p class="hero-card-label">منصة موثوقة للنمو والاكتشاف</p>
+          <h2 class="hero-card-title">دَليل | DALEEL</h2>
+          <p class="hero-card-text">أظهر عملك، أو ابحث عن ما تحتاجه بثقة وسهولة.</p>
+          <div class="hero-card-tags">
+            <span>متاجر</span>
+            <span>منتجات</span>
+            <span>خدمات</span>
+            <span>إعلانات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">تصفح حسب الفئة</p>
+          <h2 class="section-title">الأقسام الرئيسية</h2>
+        </div>
+      </div>
+
+      @if (isCategoriesLoading) {
+        <p class="section-status">جاري تحميل الأقسام...</p>
+      } @else if (categoriesError) {
+        <p class="section-status section-status-error">{{ categoriesError }}</p>
+      } @else if (categories.length === 0) {
+        <p class="section-status">لا توجد أقسام حالياً.</p>
+      } @else {
+        <div class="categories-grid">
+          @for (category of categories; track category.categoryId) {
+            <button
+              type="button"
+              class="category-card category-card-link category-card-button"
+              (click)="onCategoryClick(category)"
+            >
+              <div class="category-icon">{{ getCategoryIcon(category.categoryName) }}</div>
+              <h3 class="category-title">{{ category.categoryName || 'تصنيف' }}</h3>
+              <p class="category-desc">تصفح {{ category.categoryName || 'هذا التصنيف' }} بسهولة داخل المنصة.</p>
+              <span class="category-link-hint">{{
+                expandedCategoryId === category.categoryId
+                  ? 'إخفاء الأقسام الفرعية'
+                  : 'عرض الأقسام الفرعية'
+              }}</span>
+            </button>
+          }
+        </div>
+
+        @if (expandedCategoryId) {
+          <div class="subcategories-panel">
+            <h3 class="subcategories-title">الأقسام الفرعية</h3>
+            @if (subCategoriesLoadingId === expandedCategoryId) {
+              <p class="section-status">جاري تحميل الأقسام الفرعية...</p>
+            } @else if (subCategoriesError) {
+              <p class="section-status section-status-error">{{ subCategoriesError }}</p>
+            } @else if (getExpandedSubCategories().length === 0) {
+              <p class="section-status">لا توجد أقسام فرعية لهذا القسم حالياً.</p>
+            } @else {
+              <div class="subcategories-list">
+                @for (subCategory of getExpandedSubCategories(); track subCategory.categoryId) {
+                  <a
+                    class="sub-category-link"
+                    [routerLink]="['/ads']"
+                    [queryParams]="{ categoryId: subCategory.categoryId }"
+                  >
+                    {{ subCategory.categoryName }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">فرص مختارة</p>
+          <h2 class="section-title">الإعلانات المميزة</h2>
+        </div>
+        <a class="section-link" routerLink="/ads">عرض الكل</a>
+      </div>
+
+      @if (isAdsLoading) {
+        <p class="section-status">جاري تحميل الإعلانات...</p>
+      } @else if (adsError) {
+        <p class="section-status section-status-error">{{ adsError }}</p>
+      } @else if (featuredAds.length === 0) {
+        <p class="section-status">لا توجد إعلانات حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (ad of featuredAds; track ad.adId) {
+            <a class="item-card-home" [routerLink]="['/ads', ad.adId]">
+              <img [src]="getAdImage(ad)" [alt]="ad.title || 'إعلان'" class="card-image" loading="lazy" />
+              <div class="card-body">
+                <p class="card-tag">إعلان مميز</p>
+                <h3 class="card-title">{{ ad.title || 'إعلان بدون عنوان' }}</h3>
+                <p class="card-desc">{{ ad.description || 'لا يوجد وصف.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{ formatPrice(ad.price) }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">أعمال موثوقة</p>
+          <h2 class="section-title">المتاجر والأعمال التجارية المميزة</h2>
+        </div>
+        <a class="section-link" routerLink="/businesses">عرض الكل</a>
+      </div>
+
+      @if (isBusinessesLoading) {
+        <p class="section-status">جاري تحميل المتاجر...</p>
+      } @else if (businessesError) {
+        <p class="section-status section-status-error">{{ businessesError }}</p>
+      } @else if (featuredBusinesses.length === 0) {
+        <p class="section-status">لا توجد متاجر حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (business of featuredBusinesses; track business.businessId) {
+            <a class="item-card-home" [routerLink]="['/businesses', business.businessId]">
+              <img
+                [src]="getBusinessImage(business)"
+                [alt]="business.businessName || 'متجر'"
+                class="card-image"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag business-tag">متجر مميز</p>
+                <h3 class="card-title">{{ business.businessName || 'متجر' }}</h3>
+                <p class="card-desc">{{ business.description || 'نشاط تجاري' }}</p>
+                <div class="card-meta">
+                  @if (business.address) {
+                    <span class="card-location">{{ business.address }}</span>
+                  }
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">مختارات لك</p>
+          <h2 class="section-title">المنتجات المميزة</h2>
+        </div>
+        <a class="section-link" routerLink="/items">عرض الكل</a>
+      </div>
+
+      @if (isProductsLoading) {
+        <p class="section-status">جاري تحميل المنتجات...</p>
+      } @else if (productsError) {
+        <p class="section-status section-status-error">{{ productsError }}</p>
+      } @else if (featuredProducts.length === 0) {
+        <p class="section-status">لا توجد منتجات حالياً.</p>
+      } @else {
+        <div class="products-grid">
+          @for (product of featuredProducts; track product.businessItemId) {
+            <a class="item-card-home" [routerLink]="['/items', product.businessItemId]">
+              <img
+                [src]="getProductImage(product)"
+                [alt]="product.itemName || 'منتج'"
+                class="card-image"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag product-tag">منتج</p>
+                <h3 class="card-title">{{ product.itemName || 'منتج' }}</h3>
+                <p class="card-desc">{{ product.description || 'لا يوجد وصف.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{ formatPrice(product.price) }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 class="cta-title">هل لديك منتج أو خدمة تريد عرضها؟</h2>
+          <p class="cta-text">انضم إلى دليل وابدأ في الوصول إلى العملاء المهتمين بأعمالك.</p>
+        </div>
+        <a mat-flat-button routerLink="/register" class="cta-btn">ابدأ الآن</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

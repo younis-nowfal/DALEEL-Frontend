@@ -1,0 +1,5 @@
+﻿# Build Angular for production (uses environment.production.ts -> apiBaseUrl '')
+npm.cmd run build
+
+# Output: dist/ads-platform-frontend/browser (or dist/ads-platform-frontend)
+# Copy the build output contents into AdsPlatform_Final/API/wwwroot/ for same-origin hosting.

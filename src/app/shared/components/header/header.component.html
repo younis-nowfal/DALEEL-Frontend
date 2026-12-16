@@ -1,0 +1,63 @@
+﻿<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/home" aria-label="الصفحة الرئيسية لدليل">
+      <span class="brand-mark">د</span>
+      <span class="brand-text">
+        <span class="brand-ar">دَليل</span>
+        <span class="brand-en">DALEEL</span>
+      </span>
+    </a>
+
+    <div class="header-search">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="ابحث عن متجر، منتج، خدمة أو إعلان..."
+        aria-label="بحث"
+        [(ngModel)]="searchText"
+        (keyup.enter)="onSearch()"
+      />
+      <button type="button" class="search-btn" (click)="onSearch()">بحث</button>
+    </div>
+
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a routerLink="/home" class="nav-link">الرئيسية</a>
+      <a routerLink="/businesses" class="nav-link">المتاجر</a>
+      <a routerLink="/items" class="nav-link">المنتجات</a>
+      <a routerLink="/ads" class="nav-link">الإعلانات</a>
+      <a routerLink="/services" class="nav-link">الخدمات</a>
+    </nav>
+
+    <div class="header-actions">
+      @if (isLoggedIn) {
+        <div class="account-menu-wrap">
+          <button type="button" class="account-trigger" (click)="toggleMenu()">
+            @if (profileImageUrl) {
+              <img class="account-avatar-img" [src]="getProfileImageUrl()" alt="صورة الحساب" />
+            } @else {
+              <span class="account-avatar">{{ (currentUser?.username || 'ح')[0] }}</span>
+            }
+            <span class="account-name">{{ currentUser?.username || 'حسابي' }}</span>
+          </button>
+
+          @if (isMenuOpen) {
+            <div class="account-menu">
+              <a routerLink="/profile" class="menu-item" (click)="closeMenu()">الملف الشخصي</a>
+              <a routerLink="/account/ads" class="menu-item" (click)="closeMenu()">إعلاناتي</a>
+              <a routerLink="/account/businesses" class="menu-item" (click)="closeMenu()"
+                >متاجري / أعمالي</a
+              >
+              <a routerLink="/account/favorites" class="menu-item" (click)="closeMenu()">المفضلة</a>
+              <button type="button" class="menu-item menu-item-danger" (click)="logout()">
+                تسجيل الخروج
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" class="auth-link-btn">تسجيل الدخول</a>
+        <a mat-flat-button routerLink="/register" class="login-btn">إنشاء حساب</a>
+      }
+    </div>
+  </div>
+</header>

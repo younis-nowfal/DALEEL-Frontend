@@ -1,0 +1,56 @@
+﻿<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <a routerLink="/items" class="back-link">← العودة إلى المنتجات</a>
+      <p class="page-kicker">تفاصيل المنتج</p>
+      <h1 class="page-title">{{ product?.itemName || 'تفاصيل المنتج' }}</h1>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل تفاصيل المنتج...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (product) {
+        <div class="details-layout">
+          <div class="details-card">
+            <img class="details-image" [src]="getProductImage()" [alt]="product.itemName" />
+            @if (getImages().length > 1) {
+              <div class="thumbs">
+                @for (img of getImages(); track img) {
+                  <button
+                    type="button"
+                    class="thumb-btn"
+                    [class.active]="img === getProductImage()"
+                    (click)="selectImage(img)"
+                  >
+                    <img [src]="img" [alt]="product.itemName" />
+                  </button>
+                }
+              </div>
+            }
+            <h2 class="details-title">{{ product.itemName }}</h2>
+            <p class="details-price">{{ product.price }} ر.ي</p>
+            <p class="details-desc">{{ product.description || 'لا يوجد وصف لهذا المنتج.' }}</p>
+          </div>
+
+          <div class="details-card">
+            <h3 class="section-title" style="margin-bottom: 16px">معلومات المنتج</h3>
+            <ul class="details-list">
+              <li><strong>الحالة:</strong> {{ product.status }}</li>
+              <li><strong>تاريخ الإضافة:</strong> {{ product.createdAt | date: 'mediumDate' }}</li>
+              <li><strong>رقم المنتج:</strong> #{{ product.businessItemId }}</li>
+            </ul>
+            <p style="margin-top: 16px; color: #666; font-size: 14px">
+              لعرض المزيد من منتجات هذا المتجر، ارجع إلى صفحة المتجر وتصفح الأقسام.
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

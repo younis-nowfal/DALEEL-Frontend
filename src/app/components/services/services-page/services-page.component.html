@@ -1,0 +1,45 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">الخدمات</p>
+      <h1 class="page-title">الخدمات المتاحة</h1>
+      <p class="page-subtitle">استعرض الإعلانات والخدمات التابعة لقسم الخدمات.</p>
+    </div>
+  </section>
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل الخدمات...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (ads.length === 0) {
+        <p class="status-box">لا توجد خدمات/إعلانات ضمن قسم الخدمات حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (ad of ads; track ad.adId) {
+            <a class="item-card" [routerLink]="['/ads', ad.adId]">
+              <img
+                class="card-image"
+                [src]="getAdImage(ad)"
+                [alt]="ad.title || 'خدمة'"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag">خدمة</p>
+                <h3 class="card-title">{{ ad.title || 'خدمة بدون عنوان' }}</h3>
+                <p class="card-desc">{{ ad.description || 'لا يوجد وصف متاح.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{
+                    ad.price !== null ? ad.price + ' ر.س' : 'السعر غير محدد'
+                  }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

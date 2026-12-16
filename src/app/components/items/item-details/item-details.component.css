@@ -1,0 +1,32 @@
+﻿.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #2f6f62;
+  text-decoration: none;
+  font-weight: 600;
+}
+.thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 6px;
+}
+.thumb-btn {
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+}
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.thumb-btn.active {
+  border-color: #2f6f62;
+}

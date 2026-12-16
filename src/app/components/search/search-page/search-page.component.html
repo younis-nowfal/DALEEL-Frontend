@@ -1,0 +1,83 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">البحث</p>
+      <h1 class="page-title">نتائج البحث</h1>
+      <p class="page-subtitle">ابحث في الإعلانات والمتاجر المتاحة على المنصة.</p>
+      <div class="search-row">
+        <input
+          class="search-input"
+          type="text"
+          [(ngModel)]="query"
+          placeholder="اكتب كلمة البحث..."
+          (keyup.enter)="runSearch()"
+        />
+        <button class="search-btn" type="button" (click)="runSearch()">بحث</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (!query.trim()) {
+        <p class="status-box">اكتب كلمة للبحث عن الإعلانات والمتاجر.</p>
+      } @else {
+        <h2 class="section-title" style="margin-bottom: 16px">الإعلانات</h2>
+        @if (isLoadingAds) {
+          <p class="status-box">جاري البحث في الإعلانات...</p>
+        } @else if (adsError) {
+          <p class="status-box status-error">{{ adsError }}</p>
+        } @else if (ads.length === 0) {
+          <p class="status-box">لا توجد نتائج إعلانات.</p>
+        } @else {
+          <div class="cards-grid">
+            @for (ad of ads; track ad.adId) {
+              <a class="item-card" [routerLink]="['/ads', ad.adId]">
+                <img
+                  class="card-image"
+                  [src]="getAdImage(ad)"
+                  [alt]="ad.title || 'إعلان'"
+                  loading="lazy"
+                />
+                <div class="card-body">
+                  <p class="card-tag">إعلان</p>
+                  <h3 class="card-title">{{ ad.title || 'إعلان بدون عنوان' }}</h3>
+                  <p class="card-desc">{{ ad.description || 'لا يوجد وصف متاح.' }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        }
+
+        <h2 class="section-title" style="margin: 32px 0 16px">المتاجر</h2>
+        @if (isLoadingBusinesses) {
+          <p class="status-box">جاري البحث في المتاجر...</p>
+        } @else if (businessesError) {
+          <p class="status-box status-error">{{ businessesError }}</p>
+        } @else if (businesses.length === 0) {
+          <p class="status-box">لا توجد نتائج متاجر.</p>
+        } @else {
+          <div class="cards-grid">
+            @for (business of businesses; track business.businessId) {
+              <a class="item-card" [routerLink]="['/businesses', business.businessId]">
+                <img
+                  class="card-image"
+                  [src]="getBusinessImage(business)"
+                  [alt]="business.businessName"
+                  loading="lazy"
+                />
+                <div class="card-body">
+                  <p class="card-tag">متجر</p>
+                  <h3 class="card-title">{{ business.businessName }}</h3>
+                  <p class="card-desc">{{ business.description || 'لا يوجد وصف متاح.' }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        }
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

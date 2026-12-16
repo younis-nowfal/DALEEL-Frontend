@@ -1,0 +1,321 @@
+﻿<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">حسابي</p>
+      <h1 class="page-title">متجري / منشأتي</h1>
+      <p class="page-subtitle">من هنا يمكنك إنشاء منشأتك وإدارة أقسامها ومنتجاتها.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل بيانات المنشأة...</p>
+      }
+
+      @if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="status-box" style="background: #ecfdf5; color: #065f46">{{ successMessage }}</p>
+      }
+
+      @if (!isLoading && !business) {
+        <div class="form-card" style="max-width: 760px">
+          <h3 class="section-title" style="margin-bottom: 8px">ليس لديك متجر بعد</h3>
+          <p style="margin-bottom: 20px; color: #555">
+            أنشئ منشأتك الآن لتتمكن من إضافة أقسام ومنتجات.
+          </p>
+
+          <form class="form-grid" (ngSubmit)="createBusiness()">
+            <div>
+              <label>اسم المنشأة *</label>
+              <input type="text" name="businessName" [(ngModel)]="businessName" placeholder="مثال: متجر الأمل" />
+            </div>
+            <div>
+              <label>المنطقة *</label>
+              <select class="form-select" name="businessRegionId" [(ngModel)]="businessRegionId">
+                <option [ngValue]="null">اختر المنطقة</option>
+                @for (region of regions; track region.regionId) {
+                  <option [ngValue]="region.regionId">{{ region.regionName }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label>وصف المنشأة</label>
+              <textarea name="businessDescription" [(ngModel)]="businessDescription" placeholder="وصف مختصر"></textarea>
+            </div>
+            <div>
+              <label>رقم الهاتف</label>
+              <input type="text" name="businessPhoneNumber" [(ngModel)]="businessPhoneNumber" placeholder="مثال: 77xxxxxxx" />
+            </div>
+            <div>
+              <label>العنوان</label>
+              <input type="text" name="businessAddress" [(ngModel)]="businessAddress" placeholder="العنوان" />
+            </div>
+            <div>
+              <label>شعار المنشأة (اختياري)</label>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                (change)="onLogoSelected($event)"
+              />
+            </div>
+            <button class="primary-btn" type="submit" [disabled]="isSaving">
+              {{ isSaving ? 'جاري الإنشاء...' : 'إنشاء متجري' }}
+            </button>
+          </form>
+        </div>
+      }
+
+      @if (!isLoading && business) {
+        <div class="details-layout" style="margin-bottom: 24px">
+          <div class="details-card">
+            <h3 class="section-title" style="margin-bottom: 16px">شعار المنشأة</h3>
+            <img
+              class="details-image"
+              [src]="getBusinessLogoUrl()"
+              [alt]="business.businessName"
+              style="max-height: 260px; object-fit: cover"
+            />
+            <div style="margin-top: 12px">
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                (change)="onLogoSelected($event)"
+              />
+              <button
+                class="primary-btn"
+                type="button"
+                style="margin-top: 10px"
+                (click)="uploadLogo()"
+                [disabled]="isSaving"
+              >
+                تحديث الشعار
+              </button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="section-title" style="margin-bottom: 16px">بيانات المنشأة</h3>
+            <form class="form-grid" (ngSubmit)="updateBusiness()">
+              <div>
+                <label>اسم المنشأة *</label>
+                <input type="text" name="businessName" [(ngModel)]="businessName" />
+              </div>
+              <div>
+                <label>المنطقة *</label>
+                <select class="form-select" name="businessRegionId" [(ngModel)]="businessRegionId">
+                  <option [ngValue]="null">اختر المنطقة</option>
+                  @for (region of regions; track region.regionId) {
+                    <option [ngValue]="region.regionId">{{ region.regionName }}</option>
+                  }
+                </select>
+              </div>
+              <div>
+                <label>الوصف</label>
+                <textarea name="businessDescription" [(ngModel)]="businessDescription"></textarea>
+              </div>
+              <div>
+                <label>رقم الهاتف</label>
+                <input type="text" name="businessPhoneNumber" [(ngModel)]="businessPhoneNumber" />
+              </div>
+              <div>
+                <label>العنوان</label>
+                <input type="text" name="businessAddress" [(ngModel)]="businessAddress" />
+              </div>
+              <button class="primary-btn" type="submit" [disabled]="isSaving">
+                {{ isSaving ? 'جاري الحفظ...' : 'حفظ التعديلات' }}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-bottom: 24px">
+          <h3 class="section-title" style="margin-bottom: 16px">أقسام المتجر</h3>
+          <p style="margin-bottom: 16px; color: #555">
+            الأقسام تساعدك على ترتيب المنتجات داخل متجرك (مثل: مشروبات، حلويات).
+          </p>
+
+          <form
+            class="form-grid"
+            (ngSubmit)="saveCategory()"
+            style="max-width: 520px"
+          >
+            <div>
+              <label>اسم القسم *</label>
+              <input
+                type="text"
+                name="categoryName"
+                [(ngModel)]="categoryName"
+                placeholder="مثال: مشروبات ساخنة"
+              />
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center">
+              <button class="primary-btn" type="submit" [disabled]="isSaving">
+                {{ editingCategoryId ? 'تحديث القسم' : 'إضافة قسم' }}
+              </button>
+              @if (editingCategoryId) {
+                <button
+                  class="primary-btn"
+                  type="button"
+                  style="background: #777"
+                  (click)="cancelCategoryEdit()"
+                >
+                  إلغاء
+                </button>
+              }
+            </div>
+          </form>
+
+          @if (categories.length === 0) {
+            <p class="status-box" style="margin-top: 16px">
+              لا توجد أقسام بعد. أضف قسماً أولاً لتتمكن من إضافة منتجات.
+            </p>
+          } @else {
+            <div style="margin-top: 16px; overflow-x: auto">
+              <table style="width: 100%; border-collapse: collapse">
+                <thead>
+                  <tr style="background: #f6f8fb; text-align: right">
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd">اسم القسم</th>
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (cat of categories; track cat.businessCategoryId) {
+                    <tr>
+                      <td style="padding: 10px; border-bottom: 1px solid #eee">
+                        {{ cat.categoriesName }}
+                      </td>
+                      <td style="padding: 10px; border-bottom: 1px solid #eee">
+                        <button
+                          class="primary-btn"
+                          type="button"
+                          style="padding: 6px 12px; margin-left: 8px"
+                          (click)="editCategory(cat)"
+                        >
+                          تعديل
+                        </button>
+                        <button
+                          class="primary-btn"
+                          type="button"
+                          style="padding: 6px 12px; background: #b91c1c"
+                          (click)="deleteCategory(cat)"
+                        >
+                          حذف
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+
+        <div class="form-card" style="margin-bottom: 24px">
+          <h3 class="section-title" style="margin-bottom: 16px">منتجات المتجر</h3>
+
+          <form
+            class="form-grid"
+            (ngSubmit)="saveProduct()"
+            style="max-width: 760px"
+          >
+            <div>
+              <label>القسم *</label>
+              <select class="form-select" name="productCategoryId" [(ngModel)]="productCategoryId">
+                <option [ngValue]="null">اختر القسم</option>
+                @for (cat of categories; track cat.businessCategoryId) {
+                  <option [ngValue]="cat.businessCategoryId">{{ cat.categoriesName }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label>اسم المنتج *</label>
+              <input type="text" name="productItemName" [(ngModel)]="productItemName" placeholder="اسم المنتج" />
+            </div>
+            <div>
+              <label>السعر *</label>
+              <input type="number" name="productPrice" [(ngModel)]="productPrice" min="0" />
+            </div>
+            <div>
+              <label>الوصف</label>
+              <textarea name="productDescription" [(ngModel)]="productDescription" placeholder="وصف المنتج"></textarea>
+            </div>
+            @if (!editingProductId) {
+              <div>
+                <label>صور المنتج (يمكن اختيار أكثر من صورة)</label>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple
+                  (change)="onProductImagesSelected($event)"
+                />
+              </div>
+            }
+            <div style="display: flex; gap: 10px; align-items: center">
+              <button class="primary-btn" type="submit" [disabled]="isSaving">
+                {{ editingProductId ? 'تحديث المنتج' : 'إضافة منتج' }}
+              </button>
+              @if (editingProductId) {
+                <button
+                  class="primary-btn"
+                  type="button"
+                  style="background: #777"
+                  (click)="resetProductForm()"
+                >
+                  إلغاء
+                </button>
+              }
+            </div>
+          </form>
+
+          @if (products.length === 0) {
+            <p class="status-box" style="margin-top: 16px">لا توجد منتجات بعد.</p>
+          } @else {
+            <div class="cards-grid" style="margin-top: 20px">
+              @for (product of products; track product.businessItemId) {
+                <div class="item-card">
+                  <img
+                    class="card-image"
+                    [src]="getProductImage(product)"
+                    [alt]="product.itemName"
+                    loading="lazy"
+                  />
+                  <div class="card-body">
+                    <p class="card-tag">
+                      {{ getCategoryName(product.businessCategoryId) || 'منتج' }}
+                    </p>
+                    <h3 class="card-title">{{ product.itemName }}</h3>
+                    <p class="card-desc">{{ product.description || 'لا يوجد وصف.' }}</p>
+                    <p style="font-weight: 700; margin: 8px 0">{{ product.price }} ر.ي</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <button
+                        class="primary-btn"
+                        type="button"
+                        style="padding: 6px 12px"
+                        (click)="editProduct(product)"
+                      >
+                        تعديل
+                      </button>
+                      <button
+                        class="primary-btn"
+                        type="button"
+                        style="padding: 6px 12px; background: #b91c1c"
+                        (click)="deleteProduct(product)"
+                      >
+                        حذف
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

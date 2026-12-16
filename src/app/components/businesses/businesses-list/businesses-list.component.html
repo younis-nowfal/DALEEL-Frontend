@@ -1,0 +1,53 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">اكتشف الأعمال التجارية</p>
+      <h1 class="page-title">المتاجر والأعمال التجارية</h1>
+      <p class="page-subtitle">تصفح المتاجر الحقيقية المسجلة على المنصة.</p>
+      <div class="search-row">
+        <input
+          class="search-input"
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="ابحث عن متجر..."
+          (keyup.enter)="onSearch()"
+        />
+        <button class="search-btn" type="button" (click)="onSearch()">بحث</button>
+      </div>
+    </div>
+  </section>
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل المتاجر...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (businesses.length === 0) {
+        <p class="status-box">لا توجد متاجر حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (business of businesses; track business.businessId) {
+            <a class="item-card" [routerLink]="['/businesses', business.businessId]">
+              <img
+                class="card-image"
+                [src]="getBusinessImage(business)"
+                [alt]="business.businessName"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag">متجر</p>
+                <h3 class="card-title">{{ business.businessName }}</h3>
+                <p class="card-desc">{{ business.description || 'لا يوجد وصف متاح.' }}</p>
+                <div class="card-meta">
+                  <span class="card-location">{{ business.address || 'العنوان غير متوفر' }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

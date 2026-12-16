@@ -1,0 +1,55 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <a routerLink="/ads" class="back-link">← العودة إلى الإعلانات</a>
+      <p class="page-kicker">تفاصيل الإعلان</p>
+      <h1 class="page-title">{{ ad?.title || 'تفاصيل الإعلان' }}</h1>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل تفاصيل الإعلان...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (ad) {
+        <div class="details-layout">
+          <div class="details-card">
+            <img class="details-image" [src]="getAdImage()" [alt]="ad.title || 'إعلان'" />
+            <h2 class="details-title">{{ ad.title || 'إعلان بدون عنوان' }}</h2>
+            <p class="details-price">
+              {{ ad.price !== null ? ad.price + ' ر.س' : 'السعر غير محدد' }}
+            </p>
+            <p class="details-desc">{{ ad.description || 'لا يوجد وصف متاح.' }}</p>
+            @if (ad.content) {
+              <p class="details-desc">{{ ad.content }}</p>
+            }
+          </div>
+
+          <div class="details-card">
+            <h3 class="section-title" style="margin-bottom: 16px">معلومات الإعلان</h3>
+            <ul class="details-list">
+              <li><strong>الحالة:</strong> {{ ad.status }}</li>
+              <li><strong>القسم:</strong> {{ category?.categoryName || '#' + ad.categoryId }}</li>
+              <li><strong>تاريخ النشر:</strong> {{ ad.createdAt }}</li>
+              <li><strong>تاريخ الانتهاء:</strong> {{ ad.expiresAt }}</li>
+              <li><strong>رقم المعلن:</strong> {{ ad.userId }}</li>
+            </ul>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap">
+              <button class="primary-btn" type="button" (click)="toggleFavorite()">
+                {{ isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة' }}
+              </button>
+            </div>
+            @if (favoriteMessage) {
+              <p style="margin-top: 12px; color: #486581">{{ favoriteMessage }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

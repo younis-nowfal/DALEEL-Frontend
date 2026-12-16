@@ -1,0 +1,99 @@
+<div class="auth-page">
+  <div class="auth-card-wrap">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">د</div>
+      <div class="brand-name">
+        <span class="brand-name-ar">دَليل</span>
+        <span class="brand-name-sep">|</span>
+        <span class="brand-name-en">DALEEL</span>
+      </div>
+    </div>
+
+    <mat-card class="auth-card">
+      <mat-card-header class="auth-card-header">
+        <mat-card-title class="auth-title">إنشاء حساب</mat-card-title>
+        <mat-card-subtitle class="auth-subtitle">أدخل بياناتك لإنشاء حساب جديد</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form class="auth-form" #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" novalidate>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>اسم المستخدم</mat-label>
+            <input
+              matInput
+              type="text"
+              name="username" [(ngModel)]="username" required maxlength="50" #usernameModel="ngModel"
+              autocomplete="username"
+              placeholder="أدخل اسم المستخدم"
+            />
+            @if (usernameModel.touched && usernameModel.errors?.['required']) {
+              <mat-error>اسم المستخدم مطلوب.</mat-error>
+            }
+            @if (usernameModel.touched && usernameModel.errors?.['maxlength']) {
+              <mat-error>اسم المستخدم يجب ألا يتجاوز 50 حرفاً.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>البريد الإلكتروني</mat-label>
+            <input
+              matInput
+              type="email"
+              name="email" [(ngModel)]="email" required email maxlength="100" #emailModel="ngModel"
+              autocomplete="email"
+              placeholder="name@example.com"
+            />
+            @if (emailModel.touched && emailModel.errors?.['required']) {
+              <mat-error>البريد الإلكتروني مطلوب.</mat-error>
+            }
+            @if (emailModel.touched && emailModel.errors?.['email']) {
+              <mat-error>يرجى إدخال بريد إلكتروني صحيح.</mat-error>
+            }
+            @if (emailModel.touched && emailModel.errors?.['maxlength']) {
+              <mat-error>البريد الإلكتروني يجب ألا يتجاوز 256 حرفاً.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>كلمة المرور</mat-label>
+            <input
+              matInput
+              type="password"
+              name="password" [(ngModel)]="password" required minlength="6" maxlength="100" #passwordModel="ngModel"
+              autocomplete="new-password"
+              placeholder="8 أحرف على الأقل"
+            />
+            @if (passwordModel.touched && passwordModel.errors?.['required']) {
+              <mat-error>كلمة المرور مطلوبة.</mat-error>
+            }
+            @if (passwordModel.touched && passwordModel.errors?.['minlength']) {
+              <mat-error>كلمة المرور يجب أن تكون 8 أحرف على الأقل.</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            class="full-width submit-button"
+            type="submit"
+            [disabled]="isLoading"
+          >
+            {{ isLoading ? 'جاري إنشاء الحساب...' : 'إنشاء حساب' }}
+          </button>
+        </form>
+
+        @if (successMessage) {
+          <p class="message success-message" role="status">{{ successMessage }}</p>
+        }
+
+        @if (errorMessage) {
+          <p class="message error-message" role="alert">{{ errorMessage }}</p>
+        }
+      </mat-card-content>
+
+      <mat-card-actions class="auth-actions">
+        <span>لديك حساب بالفعل؟</span>
+        <a class="auth-link" routerLink="/login">تسجيل الدخول</a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

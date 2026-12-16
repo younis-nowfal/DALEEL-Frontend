@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-row">
+        <span class="brand-mark">د</span>
+        <div>
+          <p class="footer-name">دَليل <span class="footer-en">| DALEEL</span></p>
+          <p class="footer-desc">منصة للأعمال التجارية والمتاجر والمنتجات والخدمات والإعلانات.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h3 class="footer-title">روابط سريعة</h3>
+      <a routerLink="/home">الرئيسية</a>
+      <a routerLink="/businesses">المتاجر</a>
+      <a routerLink="/items">المنتجات</a>
+      <a routerLink="/ads">الإعلانات</a>
+      <a routerLink="/services">الخدمات</a>
+      <a routerLink="/search">البحث</a>
+    </div>
+
+    <div class="footer-links">
+      <h3 class="footer-title">الحساب</h3>
+      @if (isLoggedIn) {
+        <a routerLink="/profile">الملف الشخصي</a>
+        <a routerLink="/account/ads">إعلاناتي</a>
+        <a routerLink="/account/items">منتجاتي</a>
+        <button type="button" class="footer-logout" (click)="logout()">تسجيل الخروج</button>
+      } @else {
+        <a routerLink="/login">تسجيل الدخول</a>
+        <a routerLink="/register">إنشاء حساب</a>
+      }
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ year }} DALEEL | دَليل. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>

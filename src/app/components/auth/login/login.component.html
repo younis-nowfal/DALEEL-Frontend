@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card-wrap">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">د</div>
+      <div class="brand-name">
+        <span class="brand-name-ar">دَليل</span>
+        <span class="brand-name-sep">|</span>
+        <span class="brand-name-en">DALEEL</span>
+      </div>
+    </div>
+
+    <mat-card class="auth-card">
+      <mat-card-header class="auth-card-header">
+        <mat-card-title class="auth-title">تسجيل الدخول</mat-card-title>
+        <mat-card-subtitle class="auth-subtitle">أدخل بياناتك للدخول إلى حسابك</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form class="auth-form" #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>اسم المستخدم أو البريد الإلكتروني</mat-label>
+            <input
+              matInput
+              type="text"
+              name="usernameOrEmail" [(ngModel)]="usernameOrEmail" required #usernameOrEmailModel="ngModel"
+              autocomplete="username"
+              placeholder="أدخل اسم المستخدم أو البريد الإلكتروني"
+            />
+            @if (
+              usernameOrEmailModel.touched && usernameOrEmailModel.invalid
+            ) {
+              <mat-error>اسم المستخدم أو البريد الإلكتروني مطلوب.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>كلمة المرور</mat-label>
+            <input
+              matInput
+              type="password"
+              name="password" [(ngModel)]="password" required #passwordModel="ngModel"
+              autocomplete="current-password"
+              placeholder="أدخل كلمة المرور"
+            />
+            @if (passwordModel.touched && passwordModel.invalid) {
+              <mat-error>كلمة المرور مطلوبة.</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            class="full-width submit-button"
+            type="submit"
+            [disabled]="isLoading"
+          >
+            {{ isLoading ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول' }}
+          </button>
+        </form>
+
+        @if (successMessage) {
+          <p class="message success-message" role="status">{{ successMessage }}</p>
+        }
+
+        @if (errorMessage) {
+          <p class="message error-message" role="alert">{{ errorMessage }}</p>
+        }
+      </mat-card-content>
+
+      <mat-card-actions class="auth-actions">
+        <span>ليس لديك حساب؟</span>
+        <a class="auth-link" routerLink="/register">إنشاء حساب</a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">حسابي</p>
+      <h1 class="page-title">المفضلة</h1>
+      <p class="page-subtitle">الإعلانات التي أضفتها إلى المفضلة.</p>
+    </div>
+  </section>
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل المفضلة...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (favorites.length === 0) {
+        <p class="status-box">لا توجد عناصر في المفضلة حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (fav of favorites; track fav.adFavoriteId) {
+            <a class="item-card" [routerLink]="['/ads', fav.adId]">
+              <div class="card-body">
+                <p class="card-tag">إعلان مفضل</p>
+                <h3 class="card-title">{{ fav.adTitle || 'إعلان #' + fav.adId }}</h3>
+                <p class="card-desc">{{ fav.adDescription || 'لا يوجد وصف متاح.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{
+                    fav.adPrice !== null ? fav.adPrice + ' ر.س' : 'السعر غير محدد'
+                  }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

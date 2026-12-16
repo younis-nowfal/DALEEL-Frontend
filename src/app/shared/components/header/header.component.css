@@ -1,0 +1,262 @@
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5ebf1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #102a43;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #059669;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-ar {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.brand-en {
+  font-size: 0.72rem;
+  color: #627d98;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.header-search {
+  flex: 1;
+  display: flex;
+  min-width: 220px;
+  max-width: 520px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #d9e2ec;
+  border-inline-end: 0;
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #102a43;
+}
+
+.search-input:focus {
+  outline: 2px solid rgba(5, 150, 105, 0.15);
+  border-color: #059669;
+}
+
+.search-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #059669;
+  background: #059669;
+  color: #fff;
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #047857;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #334e68;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #059669;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.user-label {
+  color: #102a43;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.login-btn {
+  background-color: #059669 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+
+.logout-btn {
+  border-radius: 10px !important;
+}
+
+@media (max-width: 1100px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .header-search {
+    order: 4;
+    max-width: none;
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .header-actions {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-nav {
+    order: 5;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .header-actions {
+    margin-right: auto;
+  }
+}
+
+.auth-link-btn {
+  color: #102a43;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 8px;
+}
+
+.auth-link-btn:hover {
+  color: #059669;
+}
+
+.account-menu-wrap {
+  position: relative;
+}
+
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.account-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #059669;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.account-name {
+  color: #102a43;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #e5ebf1;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+  padding: 8px;
+  z-index: 30;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: #334e68;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.menu-item:hover {
+  background: #f3f6f8;
+  color: #059669;
+}
+
+.menu-item-danger {
+  color: #b71c1c;
+}
+.account-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-block;
+}

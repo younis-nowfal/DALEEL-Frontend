@@ -1,0 +1,11 @@
+﻿User-agent: *
+Allow: /
+
+# Block private/auth pages from indexing
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /account/
+Disallow: /ads/create
+
+Sitemap: https://YOUR-SITE-DOMAIN/sitemap.xml

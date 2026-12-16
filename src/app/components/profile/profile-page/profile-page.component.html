@@ -1,0 +1,101 @@
+﻿<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">حسابي</p>
+      <h1 class="page-title">الملف الشخصي</h1>
+      <p class="page-subtitle">إدارة بياناتك الشخصية وصورتك وروابط حسابك.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل بيانات الملف الشخصي...</p>
+      } @else if (errorMessage && !profile) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else {
+        <div class="form-card" style="margin-bottom: 20px">
+          <h3 class="section-title" style="margin-bottom: 12px">إدارة حسابي</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="primary-btn" routerLink="/account/ads" style="text-decoration: none"
+              >إعلاناتي</a
+            >
+            <a class="primary-btn" routerLink="/account/businesses" style="text-decoration: none"
+              >متجري / منشأتي</a
+            >
+            <a class="primary-btn" routerLink="/account/favorites" style="text-decoration: none"
+              >المفضلة</a
+            >
+          </div>
+        </div>
+
+        <div class="details-layout">
+          <div class="details-card">
+            <h3 class="section-title" style="margin-bottom: 16px">الصورة الشخصية</h3>
+            <img
+              class="details-image"
+              [src]="getProfileImageUrl()"
+              alt="الصورة الشخصية"
+              style="max-height: 320px; object-fit: cover"
+            />
+            <div class="form-grid" style="margin-top: 12px">
+              <div>
+                <label>اختر صورة جديدة</label>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  (change)="onImageSelected($event)"
+                />
+              </div>
+              <button
+                class="primary-btn"
+                type="button"
+                (click)="uploadImage()"
+                [disabled]="isUploadingImage"
+              >
+                {{ isUploadingImage ? 'جاري رفع الصورة...' : 'رفع الصورة' }}
+              </button>
+            </div>
+            @if (imageErrorMessage) {
+              <p style="margin-top: 12px; color: #b71c1c">{{ imageErrorMessage }}</p>
+            }
+          </div>
+
+          <div class="form-card">
+            <h3 class="section-title" style="margin-bottom: 16px">بياناتي</h3>
+            <form class="form-grid" (ngSubmit)="onSubmit()">
+              <div>
+                <label>الاسم الأول</label>
+                <input type="text" name="firstName" [(ngModel)]="firstName" />
+              </div>
+              <div>
+                <label>اسم العائلة</label>
+                <input type="text" name="lastName" [(ngModel)]="lastName" />
+              </div>
+              <div>
+                <label>رقم الهاتف</label>
+                <input type="text" name="phoneNumber" [(ngModel)]="phoneNumber" />
+              </div>
+              <div>
+                <label>نبذة عني</label>
+                <textarea name="bio" [(ngModel)]="bio"></textarea>
+              </div>
+              <button class="primary-btn" type="submit" [disabled]="isSaving">
+                {{ isSaving ? 'جاري الحفظ...' : 'حفظ التعديلات' }}
+              </button>
+            </form>
+
+            @if (successMessage) {
+              <p style="margin-top: 16px; color: #065f46">{{ successMessage }}</p>
+            }
+            @if (errorMessage && profile) {
+              <p style="margin-top: 16px; color: #b71c1c">{{ errorMessage }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,126 @@
+﻿<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">حسابي</p>
+      <h1 class="page-title">إعلاناتي</h1>
+      <p class="page-subtitle">الإعلانات التي قمت بنشرها (عرض / تعديل / حذف).</p>
+      <div style="margin-top: 16px">
+        <a
+          class="primary-btn"
+          routerLink="/ads/create"
+          style="text-decoration: none; display: inline-block"
+          >إضافة إعلان جديد</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل الإعلانات...</p>
+      }
+      @if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="status-box" style="background: #ecfdf5; color: #065f46">{{ successMessage }}</p>
+      }
+
+      @if (!isLoading && ads.length === 0) {
+        <p class="status-box">لا توجد إعلانات خاصة بك حتى الآن.</p>
+      }
+
+      @if (ads.length > 0) {
+        <div class="cards-grid">
+          @for (ad of ads; track ad.adId) {
+            <div class="item-card">
+              <a [routerLink]="['/ads', ad.adId]" style="text-decoration: none; color: inherit">
+                <img
+                  class="card-image"
+                  [src]="getAdImage(ad)"
+                  [alt]="ad.title || 'إعلان'"
+                  loading="lazy"
+                />
+              </a>
+              <div class="card-body">
+                <p class="card-tag">إعلان</p>
+                <h3 class="card-title">{{ ad.title || 'إعلان بدون عنوان' }}</h3>
+                <p class="card-desc">{{ ad.description || 'لا يوجد وصف.' }}</p>
+                <p style="margin: 6px 0; font-weight: 600">
+                  {{ ad.price != null ? ad.price + ' ر.ي' : 'السعر غير محدد' }}
+                </p>
+                <p style="margin: 4px 0; color: #666; font-size: 13px">الحالة: {{ ad.status }}</p>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px">
+                  <button
+                    class="primary-btn"
+                    type="button"
+                    style="padding: 6px 12px"
+                    (click)="startEdit(ad)"
+                  >
+                    تعديل
+                  </button>
+                  <button
+                    class="primary-btn"
+                    type="button"
+                    style="padding: 6px 12px; background: #b91c1c"
+                    (click)="deleteAd(ad)"
+                  >
+                    حذف
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @if (editingAdId) {
+        <div class="form-card" style="margin-top: 24px; max-width: 760px">
+          <h3 class="section-title" style="margin-bottom: 12px">تعديل الإعلان</h3>
+          <p style="color: #666; margin-bottom: 12px; font-size: 14px">
+            ملاحظة: التعديل يشمل البيانات الأساسية (العنوان، السعر، الوصف، المحتوى). لا يمكن تغيير
+            المنتج المرتبط بالإعلان.
+          </p>
+          <form class="form-grid" (ngSubmit)="saveEdit()">
+            <div>
+              <label>عنوان الإعلان</label>
+              <input type="text" name="editTitle" [(ngModel)]="editTitle" />
+            </div>
+            <div>
+              <label>السعر</label>
+              <input type="number" name="editPrice" [(ngModel)]="editPrice" />
+            </div>
+            <div>
+              <label>الوصف</label>
+              <textarea name="editDescription" [(ngModel)]="editDescription"></textarea>
+            </div>
+            <div>
+              <label>المحتوى</label>
+              <textarea name="editContent" [(ngModel)]="editContent"></textarea>
+            </div>
+
+            <input type="hidden" name="editCategoryId" [(ngModel)]="editCategoryId" />
+            <input type="hidden" name="editRegionId" [(ngModel)]="editRegionId" />
+            <div style="display: flex; gap: 10px">
+              <button class="primary-btn" type="submit" [disabled]="isSaving">
+                {{ isSaving ? 'جاري الحفظ...' : 'حفظ التعديل' }}
+              </button>
+              <button
+                class="primary-btn"
+                type="button"
+                style="background: #777"
+                (click)="cancelEdit()"
+              >
+                إلغاء
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,57 @@
+<app-header></app-header>
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-kicker">تصفح الإعلانات</p>
+      <h1 class="page-title">الإعلانات</h1>
+      <p class="page-subtitle">استعرض الإعلانات الحقيقية المتاحة على المنصة.</p>
+      <div class="search-row">
+        <input
+          class="search-input"
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="ابحث في الإعلانات..."
+          (keyup.enter)="onSearch()"
+        />
+        <button class="search-btn" type="button" (click)="onSearch()">بحث</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      @if (isLoading) {
+        <p class="status-box">جاري تحميل الإعلانات...</p>
+      } @else if (errorMessage) {
+        <p class="status-box status-error">{{ errorMessage }}</p>
+      } @else if (ads.length === 0) {
+        <p class="status-box">لا توجد إعلانات حالياً.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (ad of ads; track ad.adId) {
+            <a class="item-card" [routerLink]="['/ads', ad.adId]">
+              <img
+                class="card-image"
+                [src]="getAdImage(ad)"
+                [alt]="ad.title || 'إعلان'"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <p class="card-tag">إعلان</p>
+                <h3 class="card-title">{{ ad.title || 'إعلان بدون عنوان' }}</h3>
+                <p class="card-desc">{{ ad.description || 'لا يوجد وصف متاح.' }}</p>
+                <div class="card-meta">
+                  <span class="card-price">{{
+                    ad.price !== null ? ad.price + ' ر.س' : 'السعر غير محدد'
+                  }}</span>
+                  <span class="card-location">{{ ad.status }}</span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>
